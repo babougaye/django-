@@ -1,0 +1,12 @@
+Logiciel de Gestion de Stock – Version Professionnelle
+Ce logiciel est une solution complète pour la gestion des ventes, du stock, des clients et des fournisseurs. Conçu pour les petites et moyennes entreprises, il permet de suivre en temps réel vos opérations et vos performances, le tout en Francs (cfa) et  Euro (€).
+
+✅ Fonctionnalités principales :
+1.Gestion des paramètres entreprise : personnalisez vos informations (nom, adresse, slogan, email, etc.).
+2.Clients & Fournisseurs : ajoutez, modifiez ou supprimez vos partenaires commerciaux.
+3.Stock & Produits : enregistrez vos produits avec prix d’achat, prix de vente et seuils d’alerte.
+4.Mouvements de stock : suivez les entrées (approvisionnements) et sorties (ventes, pertes, dons).
+5.Ventes & Facturation en Francs et Euro (€) : effectuez des ventes rapides, générez automatiquement des factures PDF et mettez à jour vos stocks en temps réel.
+6.Historique des opérations : consultez toutes vos ventes, montants encaissés, créances et factures associées.
+7.Statistiques & Rapports financiers : suivez votre chiffre d’affaires en Euro, la valeur de votre stock, vos bénéfices et vos créances.
+8.Rapports PDF professionnels : ventes, bénéfices, stocks et mouvements détaillés avec totaux en Euro (€).

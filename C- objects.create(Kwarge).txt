@@ -1,0 +1,22 @@
+C-> objects.create(**Kwarge)
+R-> objects.all()  ->tout
+R-> objects.filter(**Kwarge) une partie
+R->objects.get(**Kwarge) une seule
+
+U-> objects.update(attribut=valeur) tout
+objects.filter(**Kwarge).update(attribut=valeur) une partie
+tache.Tache.objects.get(**Kwarge) une seule
+tache.date=datetime.now
+tache.save
+
+D-> objects.all().delete() tout
+objects.filter(**Kwarge).delete() une partie
+tache.Tache.objects.get(**Kwarge) une seule
+tache.delete()
+
+
+Tache.objects.only("date_create","")
+Tache.objects.order_by("date_creation") ASC("-date-creation")DESC
+
+Tache.objects.row("SELECT * FROM brique1_tache")
+

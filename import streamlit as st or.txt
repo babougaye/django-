@@ -1,0 +1,96 @@
+import streamlit as st
+import pandas as pd ##Exploiration des données
+import matplotlib.pyplot as plt  ## Graphiques
+import numpy as np 
+import seaborn as sns
+import plotly.express as px
+
+
+def main():
+
+    #######partie 1 : Exploration de notre Dataset 
+    sales=pd.read_csv('donnees_ventes_etudiants.csv', dtype={'order_id': str})
+    st.dataframe(sales.columns)
+    st.title("Exploration des données de ventes")
+    left_column, right_column = st.columns(2)
+    max_date = sales['order_date'].max()
+    min_date = sales['order_date'].min()
+    left_column.date_input("Start Date", value=min_date, min_value=min_date)
+    right_column.date_input("End Date", value=max_date, max_value=max_date)
+
+    st.sidebar.header("Choose your filter")
+    region = st.sidebar.multiselect("Région", sales['Region'].unique())
+    state = st.sidebar.multiselect("État", sales[sales['Region'].isin(region)]['State'].unique())
+    contry = st.sidebar.multiselect("Contry", sales[sales['State'].isin(state)]['County'].unique())
+    st.sidebar.multiselect("Cité", sales[sales['County'].isin(contry)]['City'].unique())
+
+    # sales["StateComplete"] = sales["State"] + " - " + sales["County"]
+    st.dataframe(sales.head())
+
+    statut = st.sidebar.multiselect("Statut", sales["status"].unique())
+
+    if statut:
+        filtered_sales = sales[sales["status"].isin(statut)]
+    else:
+        filtered_sales = sales
+
+    val1, val2, val3 = st.columns(3)
+
+    ca = (filtered_sales["price"] * filtered_sales["qty_ordered"]).sum()
+    val1.metric("Chiffre d'affaire", f"{ca:,.0f} FCFA")
+
+    clients = filtered_sales["cust_id"].nunique()
+    val2.metric("Nombre de clients", clients)
+
+    commandes = filtered_sales["order_id"].nunique()
+    val3.metric("Nombre de commandes", commandes)
+
+    sales_by_category = sales.groupby('category')['order_id'].count().reset_index()
+    sales_by_category.rename(columns={'order_id': 'nb_ventes'}, inplace=True)
+
+    fig_category_sales = px.bar(
+        sales_by_category,
+        x='nb_ventes',
+        y='category',
+        orientation='h',
+        title="<b>Nombre total de ventes par catégorie</b>",
+        color_discrete_sequence=["#000CB8"],
+        template="plotly_white"
+    )
+
+    fig_category_sales.update_layout(
+        plot_bgcolor="rgba(0,0,0,0)",
+        xaxis=dict(showgrid=False)
+    )
+
+    sales_by_region = sales.groupby('Region')['order_id'].count().reset_index()
+    sales_by_region.rename(columns={'order_id': 'nb_ventes'}, inplace=True)
+
+    fig_region_pie = px.pie(
+        sales_by_region,
+        names='Region',
+        values='nb_ventes',
+        title="<b>Répartition des ventes par région</b>",
+        template="plotly_white"
+    )
+
+    col1, col2 = st.columns(2)
+    col1.plotly_chart(fig_category_sales, use_container_width=True)
+    col2.plotly_chart(fig_region_pie, use_container_width=True)
+
+    top_10_products = (
+    sales.assign(total_value=sales["price"] * sales["qty_ordered"])
+         .groupby("item_id")["total_value"]
+         .sum()
+         .sort_values(ascending=False)
+         .head(10)
+         .reset_index()
+    )
+    st.dataframe(top_10_products)
+    fig = px.bar(top_10_products, x='item_id', y='total_value', title="<b>Top 10 des produits par valeur totale</b>",
+                 color='total_value', color_continuous_scale=px.colors.sequential.Viridis)
+    st.plotly_chart(fig)
+
+
+if __name__=='__main__':
+    main()

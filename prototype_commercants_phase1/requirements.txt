@@ -1,0 +1,9 @@
+Django>=4.2
+djangorestframework
+djangorestframework-simplejwt
+pandas
+streamlit
+requests
+python-dateutil
+prophet
+psycopg2-binary

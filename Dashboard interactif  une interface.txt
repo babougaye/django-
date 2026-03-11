@@ -1,0 +1,15 @@
+Dashboard interactif : une interface qui affiche plusieurs indicateurs (KPI), graphiques et cartes que l’utilisateur peut filtrer dynamiquement.
+
+Filtre dynamique : quand on choisit une région ou un état, les données de tous les graphes/tables se mettent à jour automatiquement → cela permet une analyse exploratoire des ventes.
+
+KPI (Key Performance Indicators) : des indicateurs clés comme le chiffre d’affaires, le nombre de clients, ou le nombre de commandes.
+
+GroupBy (sales.groupby('Region')) : opération qui regroupe les données par une colonne (exemple par région) pour faire des calculs comme la somme ou le nombre de ventes.
+
+Choropleth (Carte des ventes) : une carte colorée où l’intensité de la couleur représente une valeur (ici, le chiffre d’affaires par État). Exemple : plus la couleur est foncée, plus les ventes sont élevées.
+
+Palette de couleurs Plasma : dégradé de couleurs allant du violet au jaune utilisé pour représenter une variable continue → pratique car elle montre bien la différence entre faibles et fortes ventes.
+
+DataFrame (pandas) : structure de données tabulaire (comme un Excel) qui contient tes ventes avec colonnes (prix, région, date, etc.) et lignes (chaque commande).
+
+Metric (Streamlit) : petit bloc qui montre une valeur clé avec son unité (exemple $50,000 pour le chiffre d’affaires).

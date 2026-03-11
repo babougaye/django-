@@ -1,0 +1,310 @@
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+from datetime import datetime
+
+# Dictionnaire complet des 50 États avec abréviation, nom complet, date d'admission et coordonnées GPS
+STATE_INFO = {
+    'AL': {'name': 'Alabama', 'admission': '1819-12-14', 'lat': 32.806671, 'lon': -86.791130},
+    'AK': {'name': 'Alaska', 'admission': '1959-01-03', 'lat': 61.370716, 'lon': -152.404419},
+    'AZ': {'name': 'Arizona', 'admission': '1912-02-14', 'lat': 33.729759, 'lon': -111.431221},
+    'AR': {'name': 'Arkansas', 'admission': '1836-06-15', 'lat': 34.969704, 'lon': -92.373123},
+    'CA': {'name': 'California', 'admission': '1850-09-09', 'lat': 36.116203, 'lon': -119.681564},
+    'CO': {'name': 'Colorado', 'admission': '1876-08-01', 'lat': 39.059811, 'lon': -105.311104},
+    'CT': {'name': 'Connecticut', 'admission': '1788-01-09', 'lat': 41.597782, 'lon': -72.755371},
+    'DE': {'name': 'Delaware', 'admission': '1787-12-07', 'lat': 39.318523, 'lon': -75.507141},
+    'FL': {'name': 'Florida', 'admission': '1845-03-03', 'lat': 27.766279, 'lon': -81.686783},
+    'GA': {'name': 'Georgia', 'admission': '1788-01-02', 'lat': 33.040619, 'lon': -83.643074},
+    'HI': {'name': 'Hawaii', 'admission': '1959-08-21', 'lat': 21.094318, 'lon': -157.498337},
+    'ID': {'name': 'Idaho', 'admission': '1890-07-03', 'lat': 44.240459, 'lon': -114.478828},
+    'IL': {'name': 'Illinois', 'admission': '1818-12-03', 'lat': 40.349457, 'lon': -88.986137},
+    'IN': {'name': 'Indiana', 'admission': '1816-12-11', 'lat': 39.849426, 'lon': -86.258278},
+    'IA': {'name': 'Iowa', 'admission': '1846-12-28', 'lat': 42.011539, 'lon': -93.210526},
+    'KS': {'name': 'Kansas', 'admission': '1861-01-29', 'lat': 38.526600, 'lon': -96.726486},
+    'KY': {'name': 'Kentucky', 'admission': '1792-06-01', 'lat': 37.668140, 'lon': -84.670067},
+    'LA': {'name': 'Louisiana', 'admission': '1812-04-30', 'lat': 31.169546, 'lon': -91.867805},
+    'ME': {'name': 'Maine', 'admission': '1820-03-15', 'lat': 44.693947, 'lon': -69.381927},
+    'MD': {'name': 'Maryland', 'admission': '1788-04-28', 'lat': 39.063946, 'lon': -76.802101},
+    'MA': {'name': 'Massachusetts', 'admission': '1788-02-06', 'lat': 42.230171, 'lon': -71.530106},
+    'MI': {'name': 'Michigan', 'admission': '1837-01-26', 'lat': 43.326618, 'lon': -84.536095},
+    'MN': {'name': 'Minnesota', 'admission': '1858-05-11', 'lat': 45.694454, 'lon': -93.900192},
+    'MS': {'name': 'Mississippi', 'admission': '1817-12-10', 'lat': 32.741646, 'lon': -89.678696},
+    'MO': {'name': 'Missouri', 'admission': '1821-08-10', 'lat': 38.456085, 'lon': -92.288368},
+    'MT': {'name': 'Montana', 'admission': '1889-11-08', 'lat': 46.921925, 'lon': -110.454353},
+    'NE': {'name': 'Nebraska', 'admission': '1867-03-01', 'lat': 41.125370, 'lon': -98.268082},
+    'NV': {'name': 'Nevada', 'admission': '1864-10-31', 'lat': 38.313515, 'lon': -117.055374},
+    'NH': {'name': 'New Hampshire', 'admission': '1788-06-21', 'lat': 43.452492, 'lon': -71.563896},
+    'NJ': {'name': 'New Jersey', 'admission': '1787-12-18', 'lat': 40.298904, 'lon': -74.521011},
+    'NM': {'name': 'New Mexico', 'admission': '1912-01-06', 'lat': 34.840515, 'lon': -106.248482},
+    'NY': {'name': 'New York', 'admission': '1788-07-26', 'lat': 42.165726, 'lon': -74.948051},
+    'NC': {'name': 'North Carolina', 'admission': '1789-11-21', 'lat': 35.630066, 'lon': -79.806419},
+    'ND': {'name': 'North Dakota', 'admission': '1889-11-02', 'lat': 47.528912, 'lon': -99.784012},
+    'OH': {'name': 'Ohio', 'admission': '1803-03-01', 'lat': 40.388783, 'lon': -82.764915},
+    'OK': {'name': 'Oklahoma', 'admission': '1907-11-16', 'lat': 35.565342, 'lon': -96.928917},
+    'OR': {'name': 'Oregon', 'admission': '1859-02-14', 'lat': 44.572021, 'lon': -122.070938},
+    'PA': {'name': 'Pennsylvania', 'admission': '1787-12-12', 'lat': 40.590752, 'lon': -77.209755},
+    'RI': {'name': 'Rhode Island', 'admission': '1790-05-29', 'lat': 41.680893, 'lon': -71.511780},
+    'SC': {'name': 'South Carolina', 'admission': '1788-05-23', 'lat': 33.856892, 'lon': -80.945007},
+    'SD': {'name': 'South Dakota', 'admission': '1889-11-02', 'lat': 44.299782, 'lon': -99.438828},
+    'TN': {'name': 'Tennessee', 'admission': '1796-06-01', 'lat': 35.747845, 'lon': -86.692345},
+    'TX': {'name': 'Texas', 'admission': '1845-12-29', 'lat': 31.054487, 'lon': -97.563461},
+    'UT': {'name': 'Utah', 'admission': '1896-01-04', 'lat': 40.150032, 'lon': -111.862434},
+    'VT': {'name': 'Vermont', 'admission': '1791-03-04', 'lat': 44.045876, 'lon': -72.710686},
+    'VA': {'name': 'Virginia', 'admission': '1788-06-25', 'lat': 37.769337, 'lon': -78.169968},
+    'WA': {'name': 'Washington', 'admission': '1889-11-11', 'lat': 47.400902, 'lon': -121.490494},
+    'WV': {'name': 'West Virginia', 'admission': '1863-06-20', 'lat': 38.491226, 'lon': -80.954453},
+    'WI': {'name': 'Wisconsin', 'admission': '1848-05-29', 'lat': 44.268543, 'lon': -89.616508},
+    'WY': {'name': 'Wyoming', 'admission': '1890-07-10', 'lat': 42.755966, 'lon': -107.302490}
+}
+
+def main():
+    # Chargement des données
+    sales = pd.read_csv('donnees_ventes_etudiants.csv', dtype={'order_id': str})
+    sales['order_date'] = pd.to_datetime(sales['order_date'])
+    
+    # Interface utilisateur
+    st.title("Tableau de Bord des Ventes - USA")
+    
+    # 1. Sélecteurs de date
+    min_date = sales['order_date'].min().date()
+    max_date = sales['order_date'].max().date()
+    col1, col2 = st.columns(2)
+    start_date = col1.date_input("Date de début", min_value=min_date, max_value=max_date, value=min_date)
+    end_date = col2.date_input("Date de fin", min_value=min_date, max_value=max_date, value=max_date)
+    
+    # Conversion en datetime pour le filtrage
+    start_date = datetime.combine(start_date, datetime.min.time())
+    end_date = datetime.combine(end_date, datetime.min.time())
+    
+    # 2. Filtres interactifs
+    st.sidebar.header("Filtres")
+    
+    # Filtre par statut
+    status_options = sales['status'].unique()
+    selected_status = st.sidebar.multiselect("Statut de commande", status_options, default=status_options)
+    
+    # Filtre par région
+    region_options = sales['Region'].unique()
+    selected_region = st.sidebar.multiselect("Région", region_options)
+    
+    # Filtre par état (dépendant de la région)
+    state_options = sales[sales['Region'].isin(selected_region)]['State'].unique() if selected_region else sales['State'].unique()
+    selected_state = st.sidebar.multiselect("État", state_options)
+    
+    # Filtre par comté (dépendant de l'état)
+    county_options = sales[(sales['State'].isin(selected_state)) | (sales['Region'].isin(selected_region))]['County'].unique()
+    selected_county = st.sidebar.multiselect("Comté", county_options)
+    
+    # Filtre par ville (dépendant du comté)
+    city_options = sales[(sales['County'].isin(selected_county)) | (sales['State'].isin(selected_state)) | (sales['Region'].isin(selected_region))]['City'].unique()
+    selected_city = st.sidebar.multiselect("Ville", city_options)
+    
+    # Application des filtres
+    filtered_sales = sales.copy()
+    filtered_sales = filtered_sales[
+        (filtered_sales['order_date'] >= start_date) & 
+        (filtered_sales['order_date'] <= end_date)
+    ]
+    
+    if selected_status:
+        filtered_sales = filtered_sales[filtered_sales['status'].isin(selected_status)]
+    if selected_region:
+        filtered_sales = filtered_sales[filtered_sales['Region'].isin(selected_region)]
+    if selected_state:
+        filtered_sales = filtered_sales[filtered_sales['State'].isin(selected_state)]
+    if selected_county:
+        filtered_sales = filtered_sales[filtered_sales['County'].isin(selected_county)]
+    if selected_city:
+        filtered_sales = filtered_sales[filtered_sales['City'].isin(selected_city)]
+    
+    # 3. KPI
+    total_sales = (filtered_sales['price'] * filtered_sales['qty_ordered']).sum()
+    unique_customers = filtered_sales['cust_id'].nunique()
+    unique_orders = filtered_sales['order_id'].nunique()
+    
+    kpi1, kpi2, kpi3 = st.columns(3)
+    kpi1.metric("Chiffre d'affaires total", f"${total_sales:,.2f}")
+    kpi2.metric("Nombre de clients", unique_customers)
+    kpi3.metric("Nombre de commandes", unique_orders)
+    
+    # 4. Graphiques - Ligne 1
+    col1, col2 = st.columns(2)
+    
+    # Ventes par catégorie
+    sales_by_category = filtered_sales.groupby('category')['qty_ordered'].sum().reset_index()
+    fig_category = px.bar(
+        sales_by_category, 
+        x='category', 
+        y='qty_ordered', 
+        title="Ventes par Catégorie",
+        labels={'qty_ordered': 'Quantité Vendue', 'category': 'Catégorie'}
+    )
+    col1.plotly_chart(fig_category, use_container_width=True)
+    
+    # Ventes par région
+    sales_by_region = filtered_sales.groupby('Region')['qty_ordered'].sum().reset_index()
+    fig_region = px.pie(
+        sales_by_region, 
+        names='Region', 
+        values='qty_ordered', 
+        title="Répartition des Ventes par Région"
+    )
+    col2.plotly_chart(fig_region, use_container_width=True)
+    
+    # 5. Top 10 clients
+    st.subheader("Top 10 des Meilleurs Clients")
+    top_clients = filtered_sales.groupby('full_name')['price'].sum().nlargest(10).reset_index()
+    fig_clients = px.bar(
+        top_clients, 
+        x='price', 
+        y='full_name', 
+        orientation='h',
+        labels={'price': 'Chiffre d\'affaires', 'full_name': 'Client'},
+        color='price'
+    )
+    st.plotly_chart(fig_clients, use_container_width=True)
+    
+    # 6. Démographie clients
+    st.subheader("Démographie des Clients")
+    demo_col1, demo_col2 = st.columns(2)
+    
+    # Histogramme des âges
+    if 'age' in filtered_sales.columns:
+        fig_age = px.histogram(
+            filtered_sales, 
+            x='age', 
+            nbins=20, 
+            title="Distribution de l'Âge des Clients"
+        )
+        demo_col1.plotly_chart(fig_age, use_container_width=True)
+    
+    # Répartition par genre
+    if 'gender' in filtered_sales.columns:
+        gender_dist = filtered_sales['gender'].value_counts().reset_index()
+        gender_dist.columns = ['Genre', 'Count']
+        gender_dist['Percentage'] = (gender_dist['Count'] / gender_dist['Count'].sum()) * 100
+        
+        fig_gender = px.bar(
+            gender_dist, 
+            x='Genre', 
+            y='Count', 
+            text='Percentage',
+            title="Répartition par Genre",
+            labels={'Count': 'Nombre', 'Genre': 'Genre'}
+        )
+        fig_gender.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
+        demo_col2.plotly_chart(fig_gender, use_container_width=True)
+    
+    # 7. Tendance des ventes mensuelles
+    st.subheader("Tendance des Ventes Mensuelles")
+    monthly_sales = filtered_sales.copy()
+    monthly_sales['month_year'] = monthly_sales['order_date'].dt.to_period('M').dt.to_timestamp()
+    monthly_sales = monthly_sales.groupby('month_year')['price'].sum().reset_index()
+    
+    fig_trend = px.line(
+        monthly_sales, 
+        x='month_year', 
+        y='price', 
+        title="Évolution du Chiffre d'affaires Mensuel",
+        labels={'price': 'Chiffre d\'affaires', 'month_year': 'Mois'}
+    )
+    st.plotly_chart(fig_trend, use_container_width=True)
+    
+    # 8. Carte des ventes par état (Bonus)
+    st.subheader("Carte des Ventes par État")
+    
+    # Préparation des données pour la carte
+    state_sales = filtered_sales.groupby('State')['price'].sum().reset_index()
+    
+    # Ajout des informations sur les états
+    state_sales['State Name'] = state_sales['State'].apply(lambda x: STATE_INFO.get(x, {}).get('name', 'Inconnu'))
+    state_sales['Admission Date'] = state_sales['State'].apply(lambda x: STATE_INFO.get(x, {}).get('admission', 'N/A'))
+    state_sales['lat'] = state_sales['State'].apply(lambda x: STATE_INFO.get(x, {}).get('lat', 0))
+    state_sales['lon'] = state_sales['State'].apply(lambda x: STATE_INFO.get(x, {}).get('lon', 0))
+    
+    # Création de la carte
+    if not state_sales.empty:
+        # Filtrer les états valides (avec coordonnées)
+        valid_states = state_sales[(state_sales['lat'] != 0) & (state_sales['lon'] != 0)]
+        
+        if not valid_states.empty:
+            fig_map = px.scatter_geo(
+                valid_states,
+                lat='lat',
+                lon='lon',
+                size='price',
+                hover_name='State Name',
+                hover_data={
+                    'price': ':$,.2f',
+                    'Admission Date': True,
+                    'State': True,
+                    'lat': False,
+                    'lon': False
+                },
+                projection='albers usa',
+                scope='north america',
+                title='Ventes par État',
+                size_max=30,
+                color='price',
+                color_continuous_scale=px.colors.sequential.Plasma
+            )
+            
+            # Personnalisation des info-bulles
+            fig_map.update_traces(
+                hovertemplate="<b>%{hovertext}</b><br>" +
+                              "Abréviation: %{customdata[2]}<br>" +
+                              "CA: %{customdata[0]}<br>" +
+                              "Admission: %{customdata[1]}<extra></extra>"
+            )
+            
+            fig_map.update_geos(
+                showcountries=True,
+                showsubunits=True,
+                visible=False,
+                center=dict(lat=39.8, lon=-98.6),
+                projection_scale=4
+            )
+            fig_map.update_layout(
+                height=500,
+                margin={"r":0,"t":40,"l":0,"b":0},
+                geo=dict(
+                    landcolor='rgb(217, 217, 217)',
+                    lakecolor='rgb(255, 255, 255)',
+                    subunitcolor="rgb(255, 255, 255)",
+                    countrycolor="rgb(255, 255, 255)",
+                    showlakes=True,
+                    showsubunits=True,
+                    showcountries=True
+                )
+            )
+            st.plotly_chart(fig_map, use_container_width=True)
+        else:
+            st.warning("Aucun état valide à afficher sur la carte")
+    else:
+        st.warning("Aucune donnée disponible pour la carte")
+    
+    # Affichage du tableau des états
+    st.subheader("Tableau des États avec Ventes")
+    if not state_sales.empty:
+        # Préparation des données pour le tableau
+        table_data = state_sales[['State', 'State Name', 'Admission Date', 'price']].copy()
+        table_data.rename(columns={
+            'State': 'Abréviation',
+            'State Name': 'État',
+            'Admission Date': 'Date d\'admission',
+            'price': 'Chiffre d\'affaires'
+        }, inplace=True)
+        
+        # Formatage du chiffre d'affaires
+        table_data['Chiffre d\'affaires'] = table_data['Chiffre d\'affaires'].apply(lambda x: f"${x:,.2f}")
+        
+        # Tri par chiffre d'affaires décroissant
+        table_data = table_data.sort_values(by='Chiffre d\'affaires', ascending=False)
+        
+        # Affichage du tableau
+        st.dataframe(table_data)
+    else:
+        st.warning("Aucune donnée disponible pour le tableau")
+
+if __name__ == '__main__':
+    main()

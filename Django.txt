@@ -1,0 +1,74 @@
+DJANGO est un fremwork python 
+Framework : c'est un cadre de travail , c'est un ensemble d'outil, qui nous permet de rendre le processus de developpement 
+django est basé sur le langage python
+Pourquoi django: il permet d'aller de concept au produits de facon très rapide, c'est un framework mature, 
+Architecture MVC : Modèle/gère la couche d'accès au donner d'une application, View/gère la partie présentation de données(HTML), Controleur/gère la partie logique
+django dit MVT: T/template(c'est le V du MVC), V/View(c'est le C du MVC)
+HTML :présentation et traduction d'information
+la documentation du commande: django-admin startproject --help
+~les commande
+django-admin startproject nomduprojet
+python manage.py startapp nom-app
+python manage.py makemigrations : génère les fichiers de migration
+python manage.py migrate : applique la migration à la BD
+
+les migration: c'est fichier , c'est un module python, 
+pour visualisé les table: SQlite .table
+
+- VISUEL CODE
+creer un dossiers
+cmd, code .
+python -m venv venv (pour creer un environnement)
+pip show django pour voir se qu'on a installé
+
+CRUD: Create(insertion), Read(lecture), Update(modification), Delete(suppression)
+
+~Taches objects:
+create():méthode permettant la création d'objet
+all(): récupérer l'ensemble des objets
+filter(): return une collection respectant les critère de filtre
+get(): return un seul objet qui respecte les critères
+updat(): met à jour la collection
+delete(): supprimer les element de la collection
+
+~ le process permettant de mettre a jour un objet(updat): 
+1)mise a jour d'objet
+ - on recupère l'objet
+ - on met a jour ses attribus
+ - on le sauvegarde avec la methode .save()
+2)mise à jour d'une collection
+Classe.objects.update(date_creation = datetime_hier)
+Classe.objects.update(attribut_à_mettre_à_jour = valeur): c'est la forme general
+
+~Suppression(delete):
+1)supression d'un objet
+ instance_de_classe.delete()
+2)Supression d'une collection
+Classe.objects.delete():(si la methode delete du manager n'existe pas :on parcourt rt on dupprime element par element(for tache in taches:
+                                                                                                                          tache.delete()))
+
+add(): permet d'ajouter un element à la relation
+
+
+C : objects.create(**kwargs)
+
+R : objects.all() : tout
+    objects.filter(**kwargs) : une partie
+	objects.get(**kwargs) : un seul
+	
+U : objects.update(attribut=valeur) : tout
+    objects.filter(**kwargs).update(attribut=valeur) : une partie
+    un seul:
+       tache = tache.objects.get(**kwargs)
+       tache.date = date time.now
+       tache.save()
+
+D : objects.all().delete() : tout
+    objects.filter(**kwargs).delete() : une partie
+	un seul:
+	   tache = tache.objects.get(**kwargs)
+	   tache.delete()
+	   
+
+     		
+

@@ -1,0 +1,40 @@
+
+Title :
+Prédiction des prix de l’immobilier 2025
+Description :
+Utilisation de modèles de machine learning pour prédire les prix des biens immobiliers en France à partir de données historiques et socio-économiques.
+Category : Data Science
+Status : En cours
+Analysis Type : ML
+
+Title :
+Détection de fraudes bancaires
+Description :
+Analyse des transactions financières pour détecter les activités suspectes et prévenir les fraudes grâce à des algorithmes d’apprentissage supervisé.
+Category : Finance
+Status : Planifié
+Analysis Type : ML
+
+Title :
+Analyse des réseaux sociaux pour le marketing
+Description :
+Extraction et analyse des données Twitter et Instagram afin d’identifier les tendances et optimiser les campagnes publicitaires.
+Category : Marketing
+Status : Terminé
+Analysis Type : DA
+
+Title :
+Prévision de la demande en énergie
+Description :
+Modélisation et prévision de la consommation énergétique sur la base de données climatiques et démographiques.
+Category : Énergie
+Status : En cours
+Analysis Type : ST
+
+Title :
+Segmentation des clients d’un e-commerce
+Description :
+Utilisation du clustering pour segmenter les clients et personnaliser les offres marketing.
+Category : E-commerce
+Status : Planifié
+Analysis Type : ML

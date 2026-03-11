@@ -1,0 +1,857 @@
+[13:46, 22/06/2025] Adama✨Rahma🥹😇: python manage.py shell -v 2
+>> ^C
+PS D:\DSIA\CourDjango\Django> . .\venv\Scripts\activate
+(venv) PS D:\DSIA\CourDjango\Django> python manage.py shell -v 2
+D:\DSIA\CourDjango\Django\venv\Scripts\python.exe: can't open file 'D:\\DSIA\\CourDjango\\Django\\manage.py': [Errno 2] No such file or directory
+(venv) PS D:\DSIA\CourDjango\Django> python manage.py shell -v 2
+D:\DSIA\CourDjango\Django\venv\Scripts\python.exe: can't open file 'D:\\DSIA\\CourDjango\\Django\\manage.py': [Errno 2] No such file or directory
+(venv) PS D:\DSIA\CourDjango\Django> cd .\mysite\
+(venv) PS D:\DSIA\CourDjango\Django\mysite> python manage.py shell -v 2
+12 objects imported automatically:
+
+  from brique1.models import Profil, Tache, ListeTaches, Categorie
+  from django.contrib.sessions.models import Session
+  from django.contrib.contenttypes.models import ContentType
+  from django.contrib.auth.models import User, Group, Permission
+  from django.contrib.admin.models import LogEntry
+  from polls.models import Choice, Question
+
+Python 3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> tache1 = Tache.objects.create(libelle = "Préparer la durer", description = "c'est notre description qui se trouve la")
+>>> tache1.id
+1
+>>> tache1 = Tache.objects.create(libelle = "Préparer la durer", description = "c'est notre description qui se trouve la")
+>>> tache2 = Tache.objects.create(libelle = "c'est lib 2", description  = "c'est a description2")
+>>> tache3 = Tache.objects.create(libelle = "c'est lib 3", description = "c'est ma description num 3)
+  File "<console>", line 1
+    tache3 = Tache.objects.create(libelle = "c'est lib 3", description = "c'est ma description num 3)
+                                                                         ^
+SyntaxError: unterminated string literal (detected at line 1)
+>>> tache3 = Tache.objects.create(libelle = "c'est lib 3", description = "c'est ma description num 3") 
+>>> liste_tache1= ListeTache.objects.create(libelle = "Divers")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'ListeTache' is not defined. Did you mean: 'ListeTaches'?
+>>> liste_tache1= ListeTaches.objects.create(libelle = "Divers") 
+>>> taches = Tache.objects.all()                                                                                     
+>>> for tache in taches:
+... print (tache.libelle)
+  File "<console>", line 2
+    print (tache.libelle)
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1
+>>> print(tache.libelle)  
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'tache' is not defined. Did you mean: 'Tache'?
+>>> for tache in taches:  
+... print(tache.libelle, tache.description)
+  File "<console>", line 2
+    print(tache.libelle, tache.description)
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1
+>>> for tache in taches:
+...     print(tache.libelle)
+... 
+Préparer la durer
+Préparer la durer
+c'est lib 2
+c'est lib 3
+>>> taches.query()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+TypeError: 'Query' object is not callable
+>>> taches.query  
+<django.db.models.sql.query.Query object at 0x000002030C1702F0>
+>>> str(taches.query)
+'SELECT "brique1_tache"."id", "brique1_tache"."libelle", "brique1_tache"."description", "brique1_tache"."est_terminee", "brique1_tache"."date_creation", "brique1_tache"."categorie_id" FROM "brique1_tache"'
+>>> from datetime import datetime, date, timedelta  
+>>> date_hier = datetime.now() + timedelta(days=1) 
+>>> date_hier = datetime.now() + timedelta(days=-1) 
+>>> tache_terminer_et_creer_hier = Tache.objects.filter(est_terminee = True , date_creation = date_hier)
+D:\DSIA\CourDjango\Django\venv\Lib\site-packages\django\db\models\fields\init.py:1671: RuntimeWarning: DateTimeField Tache.date_creation received a naive datetime (2025-06-21 11:22:06.707158) while time zone support is active.
+  warnings.warn(
+>>> tache1 = Tache.objects.get(id = 1)
+>>> tache1
+<Tache: Tache object (1)>
+>>> str(tache1)
+'Tache object (1)'
+>>> tache1.libelle
+'Préparer la durer'
+>>> tache1 = Tache.objects.get(pk = 1) 
+>>> tache1.libelle
+'Préparer la durer'
+>>> tache1.libelle = "Adama"
+>>> tache1.libelle
+'Adama'
+>>> tache1 = Tache.objects.delete(pk = 1) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'Manager' object has no attribute 'delete'
+>>> datetime_hier = datetime.now() + timedelta(days=-1) 
+>>> Tache.objects.update(date_creation = datetime_hier)
+D:\DSIA\CourDjango\Django\venv\Lib\site-packages\django\db\models\fields\init.py:1671: RuntimeWarning: DateTimeField Tache.date_creation received a naive datetime (2025-06-21 11:33:53.936486) while time zone support is active.
+  warnings.warn(
+4
+>>> taches = Tache.obejcts.all()                       
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: type object 'Tache' has no attribute 'obejcts'. Did you mean: 'objects'?
+>>> taches = Taches.obejcts.all() 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'Taches' is not defined. Did you mean: 'taches'?
+>>> taches = Tache.objects.all()   
+>>> for tache in taches:
+...     print(tache.libelle, tache.description, tache.date_creation)
+... 
+Préparer la durer c'est notre description qui se trouve la 2025-06-21 11:33:53.936486+00:00
+Préparer la durer c'est notre description qui se trouve la 2025-06-21 11:33:53.936486+00:00
+c'est lib 2 c'est a description2 2025-06-21 11:33:53.936486+00:00
+c'est lib 3 c'est ma description num 3 2025-06-21 11:33:53.936486+00:00
+>>>     print(tache.libelle, tache.description, tache.date_creation)
+  File "<console>", line 1
+        print(tache.libelle, tache.description, tache.date_creation)
+    ^
+IndentationError: unexpected indent
+>>>
+>>> tache1.objects.delete()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "D:\DSIA\CourDjango\Django\venv\Lib\site-packages\django\db\models\manager.py", line 186, in get
+    raise AttributeError(
+        "Manager isn't accessible via %s instances" % cls.name
+    )
+AttributeError: Manager isn't accessible via Tache instances
+>>> tache1.libelle = "Adama"
+>>> tache1.save()
+>>> for tache in taches:                                         on)
+...     print(tache.libelle, tache.description, tache.date_creation)
+... 
+Préparer la durer c'est notre description qui se trouve la 2025-06-21 11:33:53.936486+00:00
+Préparer la durer c'est notre description qui se trouve la 2025-06-21 11:33:53.936486+00:00
+c'est lib 2 c'est a description2 2025-06-21 11:33:53.936486+00:00
+c'est lib 3 c'est ma description num 3 2025-06-21 11:33:53.936486+00:00
+>>> tache1.delete()
+(1, {'brique1.Tache': 1})
+>>> tache1.libelle = "Adama"                                     on)
+>>> tache1.libelle
+'Adama'
+>>> tache1.save                                                     
+<bound method Model.save of <Tache: Tache object (None)>>
+>>> tache1.save()
+>>> taches = Tache.objects.all()  
+>>> for tache in taches:                                         on)
+...     print(tache.libelle, tache.description, tache.date_creation)
+... 
+Préparer la durer c'est notre description qui se trouve la 2025-06-21 11:33:53.936486+00:00
+c'est lib 2 c'est a description2 2025-06-21 11:33:53.936486+00:00
+c'est lib 3 c'est ma description num 3 2025-06-21 11:33:53.936486+00:00
+Adama c'est notre description qui se trouve la 2025-06-22 11:44:30.497791+00:00
+>>> for tache in taches:                                         on)
+...     tahce.delete()
+... 
+Traceback (most recent call last):
+  File "<console>", line 2, in <module>
+NameError: name 'tahce' is not defined. Did you mean: 'tache'?
+>>> for tache in taches:
+...     tache.delete()                                           on)
+... 
+(1, {'brique1.Tache': 1})
+(1, {'brique1.Tache': 1})
+(1, {'brique1.Tache': 1})
+(1, {'brique1.Tache': 1})
+>>>
+>>> help(ListeTaches.Tache)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: type object 'ListeTaches' has no attribute 'Tache'. Did you mean: 'taches'?
+>>> help(ListeTaches.taches) 
+Help on ManyToManyDescriptor in module django.db.models.fields.related_descriptors:
+
+
+>>> ListeTaches.taches       
+<django.db.models.fields.related_descriptors.ManyToManyDescriptor object at 0x000002030FAF89B0>
+>>> help(ListeTaches.taches)
+Help on ManyToManyDescriptor in module django.db.models.fields.related_descriptors:
+
+
+>>> 
+>>> 
+>>> 
+>>> 
+>>> help(ListeTaches.objects.taches) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'Manager' object has no attribute 'taches'
+>>> ListeTaches = ListeTaches()      
+>>> help(ListeTaches.taches)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "D:\DSIA\CourDjango\Django\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 659, in get
+    return self.related_manager_cls(instance)
+           ~~~~~~~~^^^^^^^^^^
+  File "D:\DSIA\CourDjango\Django\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 1079, in init
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: "<ListeTaches: ListeTaches object (None)>" needs to have a value for field "id" before this many-to-many relationship can be used.     
+>>>
+>>>
+>>>
+>>> listeTache1 = ListeTaches.objects.create(libelle = "c'est ma tache num1")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "D:\DSIA\CourDjango\Django\venv\Lib\site-packages\django\db\models\manager.py", line 186, in get
+    raise AttributeError(
+        "Manager isn't accessible via %s instances" % cls.name
+    )
+AttributeError: Manager isn't accessible via ListeTaches instances
+>>>
+[13:47, 22/06/2025] Adama✨Rahma🥹😇: listeTache1 = ListeTaches.objects.create(libelle = "c'est ma tache num1")
+>>> listeTache2 = ListeTaches.objects.create(libelle = "c'est ma tache num2") 
+>>> listeTache3 = ListeTaches.objects.create(libelle = "c'est ma tache num3") 
+>>> tache1 = Tache.objects.create(libelle = "task1", description = "c'est la description du task1")
+>>> tache2 = Tache.objects.create(libelle = "task1", description = "c'est la description du task2") 
+>>> tache3 = Tache.objects.create(libelle = "task3", description = "c'est la description du task3") 
+>>> tache2.id
+7
+>>> tache2.libelle = task2  
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'task2' is not defined
+>>> tache2.libelle = "task2"
+>>> tache2.save()
+>>> listeTache1.taches.add(tache1,tache2,tache3)
+>>> listeTache1.taches                          
+<django.db.models.fields.related_descriptors.create_forward_many_to_many_manager.<locals>.ManyRelatedManager object at 0x0000020E92D40690>
+>>> tache1.liste_taches.add(listeTache1, listeTache2)
+>>> lis = tache1.liste_taches                        
+>>> for li in lis:
+...     print(li.libelle)
+... 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+TypeError: 'ManyRelatedManager' object is not iterable
+>>>     print(li.liste_taches.libelle)
+  File "<console>", line 1
+        print(li.liste_taches.libelle)
+    ^
+IndentationError: unexpected indent
+>>> for li in lis:    le)          le)
+...     print(li.liste_taches.libelle)
+... 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+TypeError: 'ManyRelatedManager' object is not iterable
+>>> categorie = Categorie.objects.create("libelle" = "mon cat") 
+  File "<console>", line 1
+    categorie = Categorie.objects.create("libelle" = "mon cat")
+                                         ^^^^^^^^^^^
+SyntaxError: expression cannot contain assignment, perhaps you meant "=="?
+>>> categorie = Categorie.objects.create(libelle = "mon cat")   
+>>> lis = tache1.liste_taches      le)
+>>> listeTache1.taches.all()
+<QuerySet [<Tache: Tache object (8)>, <Tache: Tache object (6)>, <Tache: Tache object (7)>]>
+>>> help(ListeTaches.taches)
+Help on ManyToManyDescriptor in module django.db.models.fields.related_descriptors:
+
+
+>>> help(taches)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'taches' is not defined. Did you mean: 'tache1'?
+>>> categorie.tache_set.all()
+<QuerySet []>
+>>> tache1.categorie = categorie
+>>> tache2.categorie = categorie 
+>>> tache3.categorie = categorie 
+>>> tache3.categorie.save()     
+>>> tache2.categorie.save() 
+>>> tache1.categorie.save() 
+>>> categorie.tache_set.all()    
+<QuerySet []>
+>>> help(ListeTaches.taches)
+Help on ManyToManyDescriptor in module django.db.models.fields.related_descriptors:
+
+
+>>> ListeTaches =             
+  File "<console>", line 1
+    ListeTaches =
+SyntaxError: invalid syntax
+>>> liste_tache = ListeTaches(libelle="ma liste") 
+>>> liste_tache.save()                           
+>>> help(ListeTaches.taches)
+Help on ManyToManyDescriptor in module django.db.models.fields.related_descriptors:
+
+
+>>> help(liste_tache.taches) 
+Help on ManyRelatedManager in module django.db.models.fields.related_descriptors object:
+
+class ManyRelatedManager(django.db.models.manager.Manager, django.db.models.utils.AltersData)
+ |  ManyRelatedManager(instance=None)
+ |
+ |  Method resolution order:
+ |      ManyRelatedManager
+ |      django.db.models.manager.Manager
+ |      django.db.models.manager.BaseManagerFromQuerySet
+ |      django.db.models.manager.BaseManager
+ |      django.db.models.utils.AltersData
+ |      builtins.object
+ |
+ |  Methods defined here:
+ |
+ |  call(self, *, manager)
+ |
+ |  init(self, instance=None)
+ |
+
+>>> categorie.tache_set.all() 
+<QuerySet []>
+>>> tache1.save()
+>>> tache2.save()
+>>> categorie.tache_set.all()
+<QuerySet [<Tache: Tache object (6)>, <Tache: Tache object (7)>]>
+>>> tache3.save()
+>>> categorie.tache_set.all()
+<QuerySet [<Tache: Tache object (6)>, <Tache: Tache object (7)>, <Tache: Tache object (8)>]>
+>>> categorie.tache1 = none
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'none' is not defined. Did you mean: 'None'?
+>>> categorie.tache1 = None 
+>>> categorie.save()         
+>>> categorie.tache_set.all()
+<QuerySet [<Tache: Tache object (6)>, <Tache: Tache object (7)>, <Tache: Tache object (8)>]>
+>>> Categorie.tache_set.remove(tache1)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'ReverseManyToOneDescriptor' object has no attribute 'remove'
+>>>
+
+tache.objects.only(champs), difer est le contraire de only
+
+exclude les element qui ignore la condition
+
+2. Récupère toutes les catégories qui ont au moins une tâche.
+listes_taches-non_vides = ListeTache.objects.filte(taches__insnull=fale)
+
+
+
+
+
+
+
+
+
+tache_avec_cat = Tache.objects.select_related("categorie").filter(categorie__isnull = False)
+for tache in tache_avec_cat:
+    print(f"- Tâche : {tache.libelle}")
+    print(f" Categorie : {tache.categorie.libelle}")
+
+
+
+liste = ListeTaches.objects.prefetch_related("taches").filter(taches__isnull = False) 
+for lis in liste:
+    print(f"- Liste : {lis.libelle}")
+    for tache in lis.taches.all():
+    	print(f" Tache : {tache.libelle}")
+
+ taches_crees_en_meme_temps_qu_leur_liste =Tache.objects.filter(listes_taches.date_creation__date=F("date_creation__date"))  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PS C:\Users\USER\Desktop\mes dossiers\cours django> cd .\first\
+PS C:\Users\USER\Desktop\mes dossiers\cours django\first> python manage.py shell -v2
+10 objects imported automatically:
+
+  from brique1.models import Profil, Tache, ListeTache, Categorie
+  from django.contrib.sessions.models import Session
+  from django.contrib.contenttypes.models import ContentType
+  from django.contrib.auth.models import User, Group, Permission
+  from django.contrib.admin.models import LogEntry
+
+Python 3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> tache_avec_categorie = Tache.objects.select_related("Categorie").filter(categorie__isnull=False)
+>>> for tache in tache_avec_categorie:
+... print(f"-Tache"{tache.libelle}")
+  File "<console>", line 2
+    print(f"-Tache"{tache.libelle}")
+                                  ^
+SyntaxError: unterminated string literal (detected at line 2)
+>>> print(f"-Tache:{tache.libelle}") 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'tache' is not defined. Did you mean: 'Tache'?
+>>> print(f"-Tache:{taches.libelle}") 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'taches' is not defined. Did you mean: 'Tache'?
+>>> print(f"-Tache:{Tache.libelle}")  
+-Tache:<django.db.models.query_utils.DeferredAttribute object at 0x0000026621F841E0>
+>>> print(f"-Categorie:{Tache.Categorie}")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: type object 'Tache' has no attribute 'Categorie'. Did you mean: 'categorie'?
+>>> print(f"-Categorie:{Tache.Categorie.libelle}")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: type object 'Tache' has no attribute 'Categorie'. Did you mean: 'categorie'?
+>>> print(f"-Categorie:{Tache.categorie.libelle}") 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'ForwardManyToOneDescriptor' object has no attribute 'libelle'
+>>> print(f"-Categorie:{Tache.Categorie.libelle}")         
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: type object 'Tache' has no attribute 'Categorie'. Did you mean: 'categorie'?
+>>> print(f"-Categorie:{Tache.categorie.libelle}") 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'ForwardManyToOneDescriptor' object has no attribute 'libelle'
+>>> Tache.objects.update(est_terminee=True)                     
+12
+>>> from django.db.models import Q
+>>> q1 = Q(libelle__icontanis="reunion")
+>>> q2 = Q(libelle__iscontains="plan")
+>>> taches = Tache.objects.filter(q1|q2)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1493, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1511, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1518, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1646, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1503, in build_filter
+    return self._add_q(
+           ~~~~~~~~~~~^
+        filter_expr,
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1588, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1409, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1458, in try_transform
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Unsupported lookup 'icontanis' for CharField or join on the field not permitted, perhaps you meant icontains or contains?   
+>>> taches = Tache.objects.filter(q1|q2)   
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1493, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1511, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1518, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1646, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1503, in build_filter
+    return self._add_q(
+           ~~~~~~~~~~~^
+        filter_expr,
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1588, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1409, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1458, in try_transform
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Unsupported lookup 'icontanis' for CharField or join on the field not permitted, perhaps you meant icontains or contains?   
+>>> q2 = Q(libelle__icontains="plan")    
+>>> taches = Tache.objects.filter(q1|q2)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1493, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1511, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1518, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1646, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1503, in build_filter
+    return self._add_q(
+           ~~~~~~~~~~~^
+        filter_expr,
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1588, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1409, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1458, in try_transform
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Unsupported lookup 'icontanis' for CharField or join on the field not permitted, perhaps you meant icontains or contains?   
+>>> q1 = Q(libelle__icontanis="reunion") 
+>>> q2 = Q(libelle__icontanis="plan")    
+>>> taches = Tache.objects.filter(q1|q2) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1493, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1511, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1518, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1646, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1503, in build_filter
+    return self._add_q(
+           ~~~~~~~~~~~^
+        filter_expr,
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1588, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1409, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1458, in try_transform
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Unsupported lookup 'icontanis' for CharField or join on the field not permitted, perhaps you meant icontains or contains?   
+>>> taches = Tache.objects.filter(q1|q2) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1493, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1511, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1518, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1646, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1503, in build_filter
+    return self._add_q(
+           ~~~~~~~~~~~^
+        filter_expr,
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1588, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1409, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1458, in try_transform
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Unsupported lookup 'icontanis' for CharField or join on the field not permitted, perhaps you meant icontains or contains?   
+>>> q1 = Q(libelle__icontains="reunion") 
+>>> taches = Tache.objects.filter(q1|q2) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1493, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1511, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1518, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1646, in add_q
+    clause, _ = self._add_q(q_object, can_reuse)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1503, in build_filter
+    return self._add_q(
+           ~~~~~~~~~~~^
+        filter_expr,
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1678, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ~~~~~~~~~~~~~~~~~^
+        child,
+        ^^^^^^
+    ...<7 lines>...
+        update_join_types=update_join_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1588, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1409, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\query.py", line 1458, in try_transform
+    raise FieldError(
+    ...<2 lines>...
+    )
+django.core.exceptions.FieldError: Unsupported lookup 'icontanis' for CharField or join on the field not permitted, perhaps you meant icontains or contains?   
+>>> q2 = Q(libelle__icontains="plan")    
+>>> taches = Tache.objects.filter(q1|q2)
+>>> taches
+<QuerySet []>
+>>> taches.fisrt().libelle
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'QuerySet' object has no attribute 'fisrt'. Did you mean: 'first'?
+>>> taches.first().libelle  
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'NoneType' object has no attribute 'libelle'
+>>> taches.first().libelle
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: 'NoneType' object has no attribute 'libelle'
+>>> from django.db.models import F       
+>>> taches_crees_en_meme_temps_qu_leur_liste =Tache.objects.filter(listes_taches.date_creation__date=F("date_creation__date"))
+  File "<console>", line 1
+    taches_crees_en_meme_temps_qu_leur_liste =Tache.objects.filter(listes_taches.date_creation__date=F("date_creation__date"))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: expression cannot contain assignment, perhaps you meant "=="?
+>>> taches_crees_en_meme_temps_qu_leur_liste =Tache.objects.filter(listes_taches.date_creation__date=F("date_creation__date=F"))
+  File "<console>", line 1
+    taches_crees_en_meme_temps_qu_leur_liste =Tache.objects.filter(listes_taches.date_creation__date=F("date_creation__date=F"))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: expression cannot contain assignment, perhaps you meant "=="?
+>>> Tache.objects.aggregate(Count('id'))                                                                                         
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'Count' is not defined. Did you mean: 'round'?
+>>> from django.db.models
+  File "<console>", line 1
+    from django.db.models
+SyntaxError: invalid syntax
+>>> from django .db.models import Count
+>>> Tache.objects.aggregate(Count('id'))
+{'id__count': 12}
+>>> Tache.objects.aggregate(nbreTache=Count('id'))
+{'nbreTache': 12}
+>>> Tache.objects.values("est_terminee").annotate(Count('id'))
+<QuerySet [{'est_terminee': True, 'id__count': 12}]>
+>>> Tache.objects.values("est_terminee").annotate(nbreTache=Count('id'))
+<QuerySet [{'est_terminee': True, 'nbreTache': 12}]>
+>>> Tache.objects.update(date_fin=F('date_creation')+timedelta(days=7)) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'timedelta' is not defined
+>>> from   delta import timedelta
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+ModuleNotFoundError: No module named 'delta'
+>>> from datetime  import timedelta
+>>> Tache.objects.update(date_fin=F('date_creation')+timedelta(days=7))
+Traceback (most recent call last):
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\options.py", line 683, in get_field
+    return self.fields_map[field_name]
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'date_fin'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\query.py", line 1235, in update
+    query.add_update_values(kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\sql\subqueries.py", line 88, in add_update_values   
+    field = self.get_meta().get_field(name)
+  File "C:\Users\USER\Desktop\mes dossiers\cours django\env\Lib\site-packages\django\db\models\options.py", line 685, in get_field
+    raise FieldDoesNotExist(
+        "%s has no field named '%s'" % (self.object_name, field_name)
+    )
+django.core.exceptions.FieldDoesNotExist: Tache has no field named 'date_fin'
+>>> Tache.objects.update(date_fin=F('date_creation')+timedelta(days=7))  

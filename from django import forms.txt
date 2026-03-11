@@ -1,0 +1,82 @@
+from django import forms
+from accounts.models import CustomUser
+from django.contrib.auth.forms import UserCreationForm
+from django import forms
+from .models import Project, Notebook, Review, CollaborationRequest
+
+class CustomUserCreationForm(UserCreationForm):
+    class Meta:
+        model = CustomUser
+        fields = ['email', 'first_name', 'last_name', 'password1', 'password2']
+
+class ProfileUpdateForm(forms.ModelForm):
+    class Meta:
+        model = CustomUser
+        fields = ['email', 'first_name', 'last_name']
+
+# projects/forms.pyfrom django import forms
+from .models import Project, CATEGORY_CHOICES, STATUS_CHOICES, ANALYSIS_TYPES
+
+class ProjectForm(forms.ModelForm):
+    category = forms.ChoiceField(
+        choices=CATEGORY_CHOICES,
+        label="Catégorie",
+        widget=forms.Select(attrs={'class': 'form-select'}),
+        help_text="Sélectionnez la catégorie principale de votre projet"
+    )
+    
+    status = forms.ChoiceField(
+        choices=STATUS_CHOICES,
+        label="Statut",
+        widget=forms.Select(attrs={'class': 'form-select'}),
+        initial='draft'
+    )
+    
+    analysis_type = forms.ChoiceField(
+        choices=ANALYSIS_TYPES,
+        label="Type d'analyse",
+        widget=forms.Select(attrs={'class': 'form-select'})
+    )
+
+    class Meta:
+        model = Project
+        fields = ['title', 'description', 'category', 'status', 'analysis_type']
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Décrivez votre projet en détail...'
+            }),
+        }
+        labels = {
+            'title': 'Titre du projet',
+            'description': 'Description',
+        }
+
+class NotebookForm(forms.ModelForm):
+    class Meta:
+        model = Notebook
+        fields = ['title', 'description', 'file',]
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 3}),
+        }
+
+class ReviewForm(forms.ModelForm):
+    class Meta:
+        model = Review
+        fields = ['rating', 'comment']
+        widgets = {
+            'comment': forms.Textarea(attrs={'rows': 3}),
+            'rating': forms.NumberInput(attrs={'min': 1, 'max': 5}),
+        }
+
+class CollaborationRequestForm(forms.ModelForm):
+    class Meta:
+        model = CollaborationRequest
+        fields = ['message']
+        widgets = {
+            'message': forms.Textarea(attrs={'rows': 3}),
+        }
+
+  coloa
